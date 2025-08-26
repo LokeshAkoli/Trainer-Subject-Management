@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainer • Subject • Book</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css"/>
+</head>
+<body>
+  <header class="container">
+    <h1>📚 Trainer • Subject • Book</h1>
+    <p class="muted">Spring Boot MVC • HTML + CSS</p>
+  </header>
+
+  <main class="container grid">
+    <!-- Trainer Card -->
+    <section class="card">
+      <h2>👨‍🏫 Add Trainer</h2>
+      <form method="post" action="/trainer" class="form">
+        <label>Name
+          <input type="text" name="name" placeholder="e.g. Anaya Kulkarni" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" placeholder="anaya@example.com" required>
+        </label>
+        <button type="submit" class="btn">Add Trainer</button>
+      </form>
+
+      <h3>All Trainers</h3>
+      <table class="table">
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr th:each="t : ${trainers}">
+            <td th:text="${t.id}">1</td>
+            <td th:text="${t.name}">Name</td>
+            <td th:text="${t.email}">email</td>
+            <td>
+              <form method="post" action="/trainer/delete" class="inline">
+                <input type="hidden" name="id" th:value="${t.id}">
+                <button class="btn danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Subject Card -->
+    <section class="card">
+      <h2>🧪 Add Subject</h2>
+      <form method="post" action="/subject" class="form">
+        <label>Title
+          <input type="text" name="title" placeholder="e.g. Data Structures" required>
+        </label>
+        <label>Trainer ID (optional)
+          <input type="number" name="trainerId" placeholder="Link with trainer">
+        </label>
+        <button type="submit" class="btn">Add Subject</button>
+      </form>
+
+      <h3>All Subjects</h3>
+      <table class="table">
+        <thead><tr><th>ID</th><th>Title</th><th>Trainer</th></tr></thead>
+        <tbody>
+          <tr th:each="s : ${subjects}">
+            <td th:text="${s.id}">1</td>
+            <td th:text="${s.title}">Title</td>
+            <td th:text="${s.trainer != null ? s.trainer.name : '—'}">Trainer</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Book Card -->
+    <section class="card">
+      <h2>📖 Add Book</h2>
+      <form method="post" action="/book" class="form">
+        <label>Title
+          <input type="text" name="title" placeholder="Clean Code" required>
+        </label>
+        <label>Author
+          <input type="text" name="author" placeholder="Robert C. Martin" required>
+        </label>
+        <label>Price
+          <input type="text" name="price" placeholder="499.00" required>
+        </label>
+        <label>Trainer ID (optional)
+          <input type="number" name="trainerId" placeholder="Associate to trainer">
+        </label>
+        <button type="submit" class="btn">Add Book</button>
+      </form>
+
+      <h3>All Books</h3>
+      <table class="table">
+        <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Price</th><th>Trainer</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr th:each="b : ${books}">
+            <td th:text="${b.id}">1</td>
+            <td th:text="${b.title}">Clean Code</td>
+            <td th:text="${b.author}">Author</td>
+            <td th:text="${b.price}">0.00</td>
+            <td th:text="${b.trainer != null ? b.trainer.name : '—'}">—</td>
+            <td>
+              <form method="post" action="/book/delete" class="inline">
+                <input type="hidden" name="id" th:value="${b.id}">
+                <button class="btn danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="container muted small">
+    Endpoints available: <code>/trainer (POST/GET/DELETE)</code>, <code>/trainer/{id} (GET)</code>, 
+    <code>/trainer/{subject}/topic (GET)</code>, <code>/subject (POST/GET)</code>, <code>/subject/{id} (GET)</code>.
+  </footer>
+</body>
+</html>
