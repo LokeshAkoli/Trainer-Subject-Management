@@ -1,6 +1,5 @@
 package com.example.tsm;
 
-import org.antlr.v4.runtime.misc.NotNull;
 
 import jakarta.persistence.*;
 
@@ -12,7 +11,6 @@ public class Subject {
     private String title;
 
     @ManyToOne
-    @NotNull
     @JoinColumn(name = "trainer_id")
     private Trainer trainer;
 

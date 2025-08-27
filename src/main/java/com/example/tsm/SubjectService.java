@@ -22,7 +22,10 @@ public class SubjectService {
         }
         return repo.save(s);
     }
-    public List<Subject> all(){ return repo.findAll(); }
+    public List<Subject> all()
+    { 
+    	return repo.findAll();
+    	}
     public List<Subject> byTrainer(Integer trainerId)
     { 
     	return repo.findByTrainer_Id(trainerId); 

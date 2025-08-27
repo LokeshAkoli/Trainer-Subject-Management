@@ -1,6 +1,6 @@
 package com.example.tsm;
 
-import org.springframework.http.ResponseEntity;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
@@ -9,7 +9,10 @@ import java.util.List;
 @Controller
 public class SubjectController {
     private final SubjectService service;
-    public SubjectController(SubjectService s){ this.service = s; }
+    public SubjectController(SubjectService s)
+    {
+    	this.service = s;
+    	}
 
     // HTML form
     @PostMapping("/subject")
